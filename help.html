@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help — Telegram Proxy</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: #e0ddd6;
+    --text: #1a1a18;
+    --muted: #6b6b67;
+    --accent: #1a1a18;
+    --tag-bg: #1a1a18;
+    --tag-text: #f5f4f0;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    background: var(--surface);
+  }
+
+  header h1 {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  header span {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .qa-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .qa-item:last-child {
+    border-bottom: none;
+  }
+
+  .qa-question {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    transition: background 0.15s;
+  }
+
+  .qa-question:hover {
+    background: var(--bg);
+  }
+
+  .qa-q-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .qa-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 20px;
+  }
+
+  .qa-q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .qa-icon {
+    font-family: var(--mono);
+    font-size: 16px;
+    color: var(--muted);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .qa-icon.open {
+    transform: rotate(45deg);
+  }
+
+  .qa-answer {
+    display: none;
+    padding: 0 1.5rem 1.25rem 3.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .qa-answer.open {
+    display: block;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    margin-top: 1rem;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .qa-answer p {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .qa-answer code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: var(--text);
+  }
+
+  .qa-answer pre {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    overflow-x: auto;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 1.25rem 1rem; }
+    main { padding: 2rem 1rem; }
+    .qa-question { padding: 1rem; }
+    .qa-answer { padding: 0 1rem 1rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Help</h1>
+  <span>Telegram-Proxy · MTProto</span>
+</header>
+
+<main>
+  <p class="section-label">Часто задаваемые вопросы</p>
+  <div class="qa-list" id="list"></div>
+</main>
+
+<footer>github.com/Telegram-FZ-LLC/Telegram-Proxy</footer>
+
+<script>
+const data = [
+  {
+    q: "Что такое этот репозиторий и зачем он нужен?",
+    tag: "Обзор",
+    a: `Это публичный репозиторий от организации <code>Telegram-FZ-LLC</code> — официальной юридической структуры Telegram. Проект предоставляет <strong>MTProto-прокси</strong> для Telegram: специальный прокси-сервер, работающий по проприетарному протоколу Telegram, позволяющий пользователям обходить блокировки и подключаться к Telegram через промежуточный сервер.`
+  },
+  {
+    q: "Что такое MTProto и чем он отличается от обычного SOCKS/HTTP прокси?",
+    tag: "Протокол",
+    a: `<strong>MTProto</strong> — проприетарный протокол шифрования и передачи данных, разработанный командой Telegram. В отличие от обычных SOCKS5 или HTTP-прокси:<pre>SOCKS5/HTTP: клиент → прокси → сервер (нешифрованный туннель)
+MTProto proxy: клиент ← шифрование MTProto → прокси → Telegram DC</pre>MTProto прокси понимает протокол Telegram «изнутри», что обеспечивает устойчивость к DPI (глубокой инспекции пакетов).`
+  },
+  {
+    q: "Что хранится в файле proxies.txt?",
+    tag: "Данные",
+    a: `Файл содержит список из 26 готовых MTProto-прокси в формате <code>tg://</code>-ссылок:<pre>tg://proxy?server=116.203.0.182&port=8443&secret=dd1044...</pre>• <code>server</code> — IP-адрес или домен прокси-сервера<br>• <code>port</code> — порт (чаще 443 или 8443)<br>• <code>secret</code> — ключ шифрования (hex-строка)<br><br>Список обновляется автоматически, в файле есть метка времени последнего обновления.`
+  },
+  {
+    q: "Как подключить прокси в Telegram?",
+    tag: "Использование",
+    a: `Самый простой способ — кликнуть по ссылке вида <code>tg://proxy?server=...&port=...&secret=...</code> на устройстве с установленным Telegram. Приложение предложит добавить прокси автоматически.<br><br>Ручное добавление:<br>1. Открыть <strong>Настройки → Данные и память → Настройки прокси</strong><br>2. Нажать «Добавить прокси» → выбрать MTProto<br>3. Ввести <code>server</code>, <code>port</code> и <code>secret</code> из proxies.txt`
+  },
+  {
+    q: "Что означает параметр secret в ссылке прокси?",
+    tag: "Безопасность",
+    a: `Параметр <code>secret</code> — ключ шифрования MTProto-соединения. По его формату можно определить режим работы:<br><br>• Начинается с <code>dd</code> — режим <strong>fake-TLS</strong>, трафик маскируется под TLS/HTTPS<br>• Начинается с <code>ee</code> — режим <strong>с указанием SNI</strong> (в hex-хвосте закодирован домен для маскировки)<br>• Обычный hex без префикса — базовый режим<br><br>Режим <code>fake-TLS</code> наиболее устойчив к блокировкам.`
+  },
+  {
+    q: "Можно ли поднять собственный MTProto-прокси?",
+    tag: "Развёртывание",
+    a: `Репозиторий не содержит кода для запуска прокси-сервера — только список готовых прокси. Для запуска собственного сервера используют:<br><br>• <code>MTProxy</code> — официальный C-сервер от Telegram<br>• <code>mtg</code> — популярный Go-порт с поддержкой fake-TLS<br>• <code>alexbers/mtprotoproxy</code> — реализация на Python<br><br>После запуска ссылку на свой прокси можно добавить в <code>proxies.txt</code>.`
+  },
+  {
+    q: "Насколько прокси из этого репозитория надёжны?",
+    tag: "Надёжность",
+    a: `Это публичные прокси — бесплатны, но имеют ограничения:<br><br>• Могут быть перегружены множеством пользователей<br>• Могут быть заблокированы в вашем регионе<br>• Между обновлениями часть прокси может выйти из строя<br><br>Рекомендуется иметь несколько прокси из списка и переключаться между ними, либо поднять собственный сервер.`
+  }
+];
+
+const list = document.getElementById('list');
+data.forEach((item, i) => {
+  const el = document.createElement('div');
+  el.className = 'qa-item';
+  el.innerHTML = `
+    <button class="qa-question" onclick="toggle(${i})">
+      <span class="qa-q-left">
+        <span class="qa-num">0${i+1}</span>
+        <span class="qa-q-text">${item.q}</span>
+      </span>
+      <span class="qa-icon" id="icon-${i}">+</span>
+    </button>
+    <div class="qa-answer" id="ans-${i}">
+      <span class="tag">${item.tag}</span>
+      <p>${item.a}</p>
+    </div>
+  `;
+  list.appendChild(el);
+});
+
+function toggle(i) {
+  const ans = document.getElementById('ans-' + i);
+  const icon = document.getElementById('icon-' + i);
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.qa-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.qa-icon').forEach(ic => ic.classList.remove('open'));
+  if (!isOpen) {
+    ans.classList.add('open');
+    icon.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
